@@ -15,6 +15,7 @@ h1{color:#00dcff;font-size:38px;text-shadow:3px 3px #006496}
 section{background:#141928;border:2px solid #282d41;border-radius:10px;padding:16px;margin-top:20px;text-align:left}
 h2{font-size:17px;color:#00dcff;margin-bottom:8px}
 ul,ol{padding-left:20px}
+video,img{display:block;width:100%;border-radius:8px;margin-top:10px}
 small{display:block;margin-top:24px;color:#8a93ad}
 </style>
 </head>
@@ -22,8 +23,17 @@ small{display:block;margin-top:24px;color:#8a93ad}
 <main>
 <h1>ARENA SHOOTER</h1>
 <div class="v">Sürüm 1.0 · Yılbaşı etkinliği ❄️</div>
-<a class="btn" href="arena-shooter.apk" download>📥 APK İndir (Android)</a>
+<a class="btn" id="apk" href="arena-shooter.apk" download>📥 APK İndir (Android)</a>
 <a class="btn web" href="oyun.html">🎮 Tarayıcıda Oyna</a>
+<section>
+<h2>Oynanış videosu</h2>
+<video src="video.mp4" poster="kapak.jpg" controls playsinline preload="none"></video>
+</section>
+<section>
+<h2>Ekran görüntüleri</h2>
+<img src="foto1.jpg" alt="Silah mağazası" loading="lazy">
+<img src="foto2.jpg" alt="Görünüm ekranı" loading="lazy">
+</section>
 <section>
 <h2>Oyunda neler var?</h2>
 <ul>
@@ -41,7 +51,15 @@ small{display:block;margin-top:24px;color:#8a93ad}
 <li>Telefon sorarsa bu kaynaktan yüklemeye izin ver, yükledikten sonra izni geri kapat.</li>
 </ol>
 </section>
+<section>
+<h2>Puan ve yorumlar ⭐</h2>
+<p>Çok yakında!</p>
+</section>
 <small>Çok oyunculu için internet gerekir.</small>
 </main>
+<script>
+const apk = document.getElementById("apk");
+fetch("arena-shooter.apk", { method: "HEAD" }).then(r => { if (!r.ok) { apk.textContent = "📥 APK çok yakında"; apk.removeAttribute("href"); } }).catch(() => {});
+</script>
 </body>
 </html>
